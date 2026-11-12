@@ -1,0 +1,3 @@
+model_name: resnet50    # ImageNet-pretrained torchvision ResNet (resnet18 / resnet34 / resnet50)
+retrain_all: True       # fine-tune all layers
+coral: False            # CORAL output head (shared weights, per-task biases)

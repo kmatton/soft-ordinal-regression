@@ -1,0 +1,13 @@
+# adducted (closed) images, used in the paper; multi-class (K=4) targets
+dataset_name: "single"
+data_path: ${oc.env:PVH_DATA_DIR,/data/ddmg/phonotraumaclf/pvh-severity/data}   # directory with Normal/ Mild/ Moderate/ Severe/ image folders
+label_dir: data            # label table + split files (relative to the repository root, or absolute)
+label_df_file: "label_df.csv"
+test_id_file: "test_set_list.json"   # one of the five test folds (see data/README.md)
+num_classes: 4
+img_position_filter: "Ad"
+soft_labels: False
+ordinal_labels: False
+sord_labels: False
+sord_dist_metric: "absolute"
+num_workers: 4

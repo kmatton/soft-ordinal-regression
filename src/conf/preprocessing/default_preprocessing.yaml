@@ -1,0 +1,10 @@
+# Appendix B.1. Images are centre-cropped along the width (adducted: keep 70% of the width), rescaled so the
+# longest side is target_size and zero-padded to target_size x target_size, then min-max colour normalised.
+crop_scheme: "center"
+ad_crop_width_fraction: 0.7
+ab_crop_width_fraction: 0.9
+color_normalization:
+  _target_: custom_transforms.ColorNormalization01
+  pct: 0.999
+target_size: 554
+fixed_aspect_ratio: True

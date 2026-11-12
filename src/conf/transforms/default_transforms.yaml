@@ -1,0 +1,32 @@
+# Training augmentations (Appendix B.2). At evaluation time only the final ToTensorV2 is applied.
+# RandomResizedCrop.size must be <= preprocessing.target_size (paper: 554 -> 544).
+_target_: albumentations.Compose
+transforms:
+  - _target_: albumentations.HorizontalFlip
+    p: 0.5
+  - _target_: albumentations.RandomResizedCrop
+    size: [544, 544]
+    scale: [0.8, 1.0]
+  - _target_: custom_transforms.CircularViewTransform
+    p: 0.5
+    circle_size_mean: 1.1
+    circle_size_std: 0.1
+  - _target_: albumentations.Rotate
+    limit: 40
+    border_mode: 0
+    p: 0.75
+  - _target_: albumentations.RandomBrightnessContrast
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+    p: 0.75
+  - _target_: albumentations.RandomGamma
+    p: 0.75
+  - _target_: albumentations.GaussianBlur
+    blur_limit: [3, 7]
+    sigma_limit: [0.1, 1.0]
+    p: 0.5
+  - _target_: albumentations.GaussNoise
+    p: 0.5
+  - _target_: albumentations.ToTensorV2
+additional_targets: {'image2': 'image', 'mask2': 'mask'}
+seed: ${seed}

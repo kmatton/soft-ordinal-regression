@@ -1,0 +1,18 @@
+# Optional: run hydra multirun sweeps on a Ray cluster (requires hydra-ray-launcher and a running ray head).
+# Usage: python src/run_experiment.py -m hydra/launcher=ray_cluster seed=0,1,2 ...
+defaults:
+  - ray
+
+ray:
+  init:
+    address: ${oc.env:RAY_ADDRESS,localhost:6379}
+    object_store_memory: null
+    runtime_env:
+      env_vars:
+        WANDB__SERVICE_WAIT: "300"
+        WANDB_START_METHOD: thread
+  remote:
+    num_cpus: 8
+    num_gpus: 1
+    max_calls: 1
+    scheduling_strategy: "SPREAD"

@@ -1,0 +1,27 @@
+# CORN (Shi et al., 2023). The paper's CORN rows use loss.criterion.normalize_per_task=false
+# (run name ordinal-hard-corn-gn, "gn" = global normalisation). dataset.soft_labels=true gives the
+# experimental soft-CORN variant that is not reported in the paper.
+seed: 42
+deterministic: false
+
+wandb_project: "soft-ordinal-regression"
+wandb_entity: null
+wandb_mode: online
+
+experiment:
+  name: "ordinal-corn"
+  learning_rate: 1e-5
+  max_epochs: 1000
+  batch_size: 16
+  val_ratio: 0.2
+  model_save_path: "saved_models/ordinal/"
+  do_test: false
+  model_select_metrics: [cross_entropy, accuracy, accuracy_soft, F1, F1_soft, MAE, MAE_soft, RMSE, RMSE_soft, QWK, QWK_soft, LWK, LWK_soft, wasserstein1]
+
+defaults:
+  - _self_
+  - dataset: ad_only_dataset_ORDINAL
+  - preprocessing: default_preprocessing
+  - transforms: default_transforms
+  - loss: CORN_ordinal_loss
+  - model: default_model

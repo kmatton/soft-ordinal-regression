@@ -1,0 +1,29 @@
+# Ordinal regression with K-1 binary sub-tasks (Section 3 / 4 of the paper):
+#   OR-CNN     : dataset.soft_labels=false
+#   OR-Soft    : dataset.soft_labels=true          (proposed method)
+#   CORAL      : dataset.soft_labels=false model.coral=true
+#   CORAL-Soft : dataset.soft_labels=true  model.coral=true
+seed: 42
+deterministic: false
+
+wandb_project: "soft-ordinal-regression"
+wandb_entity: null
+wandb_mode: online
+
+experiment:
+  name: "ordinal"  # paper runs used ordinal-hard / ordinal-soft / ordinal-coral-hard / ordinal-coral-soft
+  learning_rate: 1e-5
+  max_epochs: 1000
+  batch_size: 16
+  val_ratio: 0.2
+  model_save_path: "saved_models/ordinal/"
+  do_test: false
+  model_select_metrics: [cross_entropy, accuracy, accuracy_soft, F1, F1_soft, MAE, MAE_soft, RMSE, RMSE_soft, QWK, QWK_soft, LWK, LWK_soft, wasserstein1]
+
+defaults:
+  - _self_
+  - dataset: ad_only_dataset_ORDINAL
+  - preprocessing: default_preprocessing
+  - transforms: default_transforms
+  - loss: ordinal_loss
+  - model: default_model

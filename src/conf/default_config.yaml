@@ -1,0 +1,29 @@
+# Multi-class classification baselines: CE (dataset.soft_labels=false), CE-Soft (dataset.soft_labels=true),
+# SORD-AE / SORD-SE (dataset.sord_labels=true dataset.sord_dist_metric=absolute|squared).
+seed: 42
+deterministic: false
+
+# Weights & Biases logging. Set wandb_mode=disabled to run without wandb; wandb_entity=null uses your default entity.
+wandb_project: "soft-ordinal-regression"
+wandb_entity: null
+wandb_mode: online
+
+experiment:
+  name: "mc"  # run name prefix (paper runs used mc-hard / mc-soft / sord-absolute / sord-squared)
+  learning_rate: 1e-5
+  max_epochs: 1000
+  batch_size: 16
+  val_ratio: 0.2            # fraction of the non-test subjects used for validation (stratified split, seeded)
+  model_save_path: "saved_models/mc/"
+  do_test: false            # also evaluate on the held-out test fold
+  # validation metrics used to pick the "best" epoch; a checkpoint is kept for each. The paper reports the
+  # MAE_soft (= uncertainty-weighted MAE) model. The full list reproduces the logging of the original runs.
+  model_select_metrics: [cross_entropy, accuracy, accuracy_soft, F1, F1_soft, MAE, MAE_soft, RMSE, RMSE_soft, QWK, QWK_soft, LWK, LWK_soft, wasserstein1]
+
+defaults:
+  - _self_
+  - dataset: ad_only_dataset
+  - preprocessing: default_preprocessing
+  - transforms: default_transforms
+  - loss: default_loss
+  - model: default_model

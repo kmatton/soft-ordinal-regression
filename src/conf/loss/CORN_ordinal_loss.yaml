@@ -1,0 +1,5 @@
+criterion:
+  _target_: loss.OrdinalCrossEntropyLoss
+  corn: true
+  soft: false            # set automatically from dataset.soft_labels
+  normalize_per_task: true   # the paper's CORN runs override this to false
